@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&display=swap" rel="stylesheet">
+    <title>CLERUQ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: white;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            font-family: "Climate Crisis", "Arial Black", "Helvetica Bold", Impact, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 20vw;
+            color: red;    
+            font-weight: 900;
+            font-family: "Climate Crisis", "Arial Black", "Helvetica Bold", Impact, sans-serif;
+            text-align: left;
+            width: 100vw;
+            display: block;
+            padding: 0;
+            margin: 0;
+            text-transform: uppercase;
+            line-height: 1;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    </style>
+</head>
+<body>
+    <h1>KLERK</h1>
+    <script>
+        function adjustLetterSpacing() {
+            const h1 = document.querySelector('h1');
+            const text = h1.textContent;
+            const containerWidth = window.innerWidth;
+            
+            // Create a temporary span to measure text width without letter-spacing
+            const temp = document.createElement('span');
+            temp.style.fontSize = getComputedStyle(h1).fontSize;
+            temp.style.fontWeight = getComputedStyle(h1).fontWeight;
+            temp.style.fontFamily = getComputedStyle(h1).fontFamily;
+            temp.style.visibility = 'hidden';
+            temp.style.position = 'absolute';
+            temp.textContent = text;
+            document.body.appendChild(temp);
+            
+            const textWidth = temp.offsetWidth;
+            document.body.removeChild(temp);
+            
+            // Calculate letter-spacing to fill the width with some extra spacing
+            const letterCount = text.length;
+            const totalSpacing = containerWidth - textWidth;
+            const baseLetterSpacing = totalSpacing / (letterCount - 1);
+
+            
+            h1.style.letterSpacing = 0 + 'px';
+        }
+        
+        adjustLetterSpacing();
+        window.addEventListener('resize', adjustLetterSpacing);
+    </script>
+</body>
+</html>
